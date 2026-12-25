@@ -13,13 +13,13 @@ Note operative accessi: [`../CREDENTIALS.md`](../CREDENTIALS.md).
 
 | Motore | Porta | Uso |
 | :--- | ---: | :--- |
-| PostgreSQL 17 | 5432 | Utenti/settings/audit dashboard (Prisma); DB Authelia se configurato |
-| Redis 7 | 6379 | Sessioni Authelia, cache |
+| PostgreSQL 17 | 5432 | Utenti, impostazioni e audit dashboard (Prisma) |
+| Redis 7 | 6379 | Cache |
 | MinIO | 9000 API / 9001 console | Object storage (snapshot, artefatti) |
 
 Hostname CoreDNS tipici: `mar-postgres`, `mar-redis`, `mar-minio` (o alias `mar-s3` a seconda dei Service).
 
-Esposti pubblicamente (se abilitati): console MinIO via auth-proxy / NodePort (es. 30901/30902). Postgres e Redis restano tipicamente ClusterIP only.
+La console MinIO è accessibile solo dalla rete privata tramite NodePort (30901/30902). Postgres e Redis restano ClusterIP.
 
 ---
 
@@ -28,7 +28,6 @@ Esposti pubblicamente (se abilitati): console MinIO via auth-proxy / NodePort (e
 | Consumatore | Dipendenza |
 | :--- | :--- |
 | `mar-dashboard` | Postgres (Prisma: users, settings, command audit) |
-| `mar-auth-proxy` / Authelia | Redis sessioni |
 | Operatori / pipeline | MinIO bucket tipico `mar-storage` |
 
 Env cluster (configmap): `POSTGRES_HOST`, `POSTGRES_DB`, `POSTGRES_USER`, `REDIS_URL`, `S3_ENDPOINT`, `S3_BUCKET`.
