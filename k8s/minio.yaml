@@ -42,8 +42,6 @@ spec:
                 secretKeyRef:
                   name: mar-storage-secrets
                   key: MINIO_ROOT_PASSWORD
-            - name: MINIO_BROWSER_REDIRECT_URL
-              value: "https://mar-s3.gianlucamorello.it"
           ports:
             - name: s3-api
               containerPort: 9000
